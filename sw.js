@@ -1,4 +1,4 @@
-const CACHE = 'lecture-player-v1'; // change the number after editing any file
+const CACHE = 'lecture-player-v2'; // change the number after editing any file
 const FILES = ['./', 'index.html', 'style.css', 'config.js', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
