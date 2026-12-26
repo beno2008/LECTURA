@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8d7e3">
+<title>Lecture Player</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><button id="back" hidden aria-label="Back">‹</button><h1 id="title">Subjects</h1></header>
+<main>
+<section id="list"><form id="add"><input id="name" placeholder="New subject" required><button>Add</button></form>
+<label id="upload" class="btn" hidden>Add lecture (MP3, M4A, WAV)<input type="file" id="file" accept=".mp3,.m4a,.wav,audio/mpeg,audio/mp4,audio/wav" hidden></label>
+<ul id="items"></ul></section>
+<section id="player" hidden>
+<div id="controls">
+<audio id="audio" preload="metadata"></audio>
+<input type="range" id="seek" min="0" max="0" step="0.1" value="0" aria-label="Progress">
+<div class="row times"><span id="now">0:00</span><span id="dur">0:00</span></div>
+<div class="row"><button id="rw">-10s</button><button id="play">Play</button><button id="ff">+10s</button>
+<select id="speed" aria-label="Speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></div>
+<div class="row"><input type="search" id="search" placeholder="Search transcript"><button id="copy">Copy all</button></div>
+<button id="stt">Transcribe</button><p id="status" role="status"></p>
+</div>
+<ol id="captions"></ol>
+</section>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
